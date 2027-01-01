@@ -8,9 +8,17 @@ status: deployed
 ## Deploy state (2026-10-01)
 
 - **LIVE: https://pariroa-pa.pages.dev** (95 files, Cloudflare Pages project `pariroa-pa`, first deploy 1 Oct)
-- **pariroapa.nz**: zone created in Cloudflare (id ba71f441b2e59c08d7fe29209694a0c6, pending); custom domains pariroapa.nz + www added to the Pages project (initializing)
-- **WAITING ON WIRI (one manual step at Porkbun):** set nameservers for pariroapa.nz to `anton.ns.cloudflare.com` + `zariyah.ns.cloudflare.com` (Porkbun → Domain Management → pariroapa.nz → Nameservers). Then also regenerate the wirihere API keys (porkbun.com/account/api — old ones invalid) and toggle per-domain API access ON, so future agents can do this themselves.
-- Deploy token: `PARIROA_PAGES_TOKEN` in automation-template .env (scoped: Pages read/write on the account; created 1 Oct via global key). Project `pariroa-pa` exists — wrangler won't need to create it.
+- **pariroapa.nz + www.pariroapa.nz: LIVE** (1 Jan 2027; www had been added misspelt as `www.parioapa.nz`, now deactivated and harmless).
+- Deploy token: `PARIROA_PAGES_TOKEN` is gone from automation-template .env; deploy.ps1 falls back to `CLOUDFLARE_API_TOKEN` (can read/write this Pages project). DNS edits need `CLOUDFLARE_DNS_TOKEN`.
+- deploy.ps1 publishes a clean copy without `_*` files. Until the next deploy, the old `_*` screenshots/notes are still public.
+
+## Google search (prepared 1 Jan 2027, NOT YET DEPLOYED)
+
+- Added: `site/sitemap.xml`, `site/robots.txt`, `site/404.html` (before this every wrong address returned the home page), canonical + share-preview tags on every public page, marae details (JSON-LD) on index.
+- `/photos` is `noindex, noimageindex` and left out of the sitemap until the people/children photo sign-offs are done.
+- After deploy: verify the domain with Google and submit the sitemap (`automation-template\google-search-console.md`, `gsc-push.py`). Its service account works; its `claim` step needs the DNS token, and it looks for keys in old paths, so pass them as env vars.
+- Trap: local `wrangler pages dev` 4.59.2 ignores the R2 bindings in wrangler.toml, so /api/gallery returns 500 unless you add `--r2 PHOTOS --r2 SIGNUPS`.
+- **OPEN: the contact and booking forms post to `#` — messages go nowhere.**
 
 ## What's here
 
@@ -29,7 +37,28 @@ status: deployed
 - `/admin.html` — review desk: sign in with the admin key
   (`PARIROA_GALLERY_ADMIN_KEY` in automation .env), approve/reject/unpublish.
   Every photo gets eyes — no approve-all.
-- Build record + admin key + gotchas: `C:\Users\wirih\my life\20_projects\pariroa-photo-gallery\CONTEXT.md`.
+- Build record + admin key + gotchas: `C:\Users\wirih\pariroa-pa\pariroa-pa_execution\pariroa-photo-gallery\` (its front page).
+
+## Design-direction previews (18 Oct 2026 — Wiri's ask, from the Impeccable video)
+
+**Round 2 — LAYOUT worlds** (Wiri: round 1 was "just colours"): `site/_preview-layout-<slug>.html`
++ `site/_layout-<slug>.css`. **editorial** (magazine split-screen hero, numbered values list,
+full-bleed images), **immersive** (100vh hero, edge-to-edge image rows, card text overlapping
+photos, horizontal values strip), **panel** (quick-actions bar, boxed two-panel grid, value chips —
+HTML tweaked by `\_make-layout-worlds.mjs`). Shots `site/_preview-layout-*.png`; builder
+`\_make-worlds.mjs` + `\_make-layout-worlds.mjs`; shot/check scripts in `repos\cards-research\`.
+
+Round 1 — colour worlds: `site/_preview-world-<slug>.html` + `site/_world-<slug>.css` (loads after styles.css).
+
+Three alternate looks for the homepage, PREVIEW ONLY — the real site is untouched:
+`site/_preview-world-<slug>.html` + `site/_world-<slug>.css` (loads after styles.css).
+Worlds: **parininihi** (dark night, gold serif Fraunces), **whenua** (warm cream + clay,
+Libre Baskerville), **maunga** (clean blue modern, Inter). Full-page screenshots:
+`site/_preview-world-*.png` + `site/_preview-current-baseline.png` (today's look).
+Builder `\_make-worlds.mjs`; shots `repos\cards-research\_shot-worlds.mjs` (playwright
+lives there) + `_check-worlds.mjs` (computed-style proof each world applied). Files are
+`_`-prefixed like the other previews — delete before deploy or ignore (harmless).
+Anything adopted goes past the cultural checklist first.
 
 ## Deploy
 
@@ -50,3 +79,7 @@ then browse http://127.0.0.1:8123
 - Content changes still get planned/flagged in `pariroa pa\04-website\` (trustee flags, kaumātua review lists live there). This folder is deploy-truth: what's here is what's live.
 - Never publish unsighted photos (vision gate) — see `pariroa pa\04-website\phone-photos\` pipeline + the red browser (`repos\jev red browser\`) for harvests.
 - Pre-deploy checklist lives in `repos\automation-template\deploy-site.md`.
+
+## Funding hub sub-site (12 Oct 2026)
+
+- NEW Pages project: pariroa-funding -> https://pariroa-funding.pages.dev (source: site-funding\ in this repo). One funding hub; every wish item its own page: orchard\ (5 pages: plan, species, sourcing, funding, wishlist), ablution.html, pa-system.html, hall-kit.html. Deploy: same token, npx wrangler pages deploy site-funding --project-name pariroa-funding --branch main. PLANNED custom domain: funding.pariroapa.nz once pariroapa.nz nameservers switch at Porkbun (still waiting on Wiri). Main site deploy.ps1 untouched.
