@@ -10,13 +10,14 @@ status: deployed
 - **LIVE: https://pariroa-pa.pages.dev** (95 files, Cloudflare Pages project `pariroa-pa`, first deploy 1 Oct)
 - **pariroapa.nz + www.pariroapa.nz: LIVE** (1 Jan 2027; www had been added misspelt as `www.parioapa.nz`, now deactivated and harmless).
 - Deploy token: `PARIROA_PAGES_TOKEN` is gone from automation-template .env; deploy.ps1 falls back to `CLOUDFLARE_API_TOKEN` (can read/write this Pages project). DNS edits need `CLOUDFLARE_DNS_TOKEN`.
-- deploy.ps1 publishes a clean copy without `_*` files. Until the next deploy, the old `_*` screenshots/notes are still public.
+- deploy.ps1 publishes a clean copy without `_*` files.
 
-## Google search (prepared 1 Jan 2027, NOT YET DEPLOYED)
+## Google search (LIVE 1 Jan 2027)
 
 - Added: `site/sitemap.xml`, `site/robots.txt`, `site/404.html` (before this every wrong address returned the home page), canonical + share-preview tags on every public page, marae details (JSON-LD) on index.
 - `/photos` is `noindex, noimageindex` and left out of the sitemap until the people/children photo sign-offs are done.
-- After deploy: verify the domain with Google and submit the sitemap (`automation-template\google-search-console.md`, `gsc-push.py`). Its service account works; its `claim` step needs the DNS token, and it looks for keys in old paths, so pass them as env vars.
+- Domain verified (TXT record at Cloudflare, keep it) and added to Search Console as `sc-domain:pariroapa.nz`; sitemap submitted. Owner is the service account in automation-template .env (`GOOGLE_APPLICATION_CREDENTIALS`), not Wiri's own Google login. `gsc-push.py` looks for keys in old paths: pass the DNS token as CLOUDFLARE_API_TOKEN.
+- Trap: a leftover local `wrangler pages dev` locks the temp publish folder and stops deploy.ps1. Close it first.
 - Trap: local `wrangler pages dev` 4.59.2 ignores the R2 bindings in wrangler.toml, so /api/gallery returns 500 unless you add `--r2 PHOTOS --r2 SIGNUPS`.
 - **OPEN: the contact and booking forms post to `#` — messages go nowhere.**
 
