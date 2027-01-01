@@ -129,7 +129,7 @@ export async function checkAndInc(env, purpose, key, limit, windowMs = 48 * 3600
 
 // ---------- email (Brevo) ----------
 
-export async function sendMail(env, toEmail, subject, text) {
+export async function sendMail(env, toEmail, subject, text, replyTo) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER) return false;
   try {
     const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -140,10 +140,11 @@ export async function sendMail(env, toEmail, subject, text) {
         accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { email: env.BREVO_SENDER },
+        sender: { name: "Pariroa Pā website", email: env.BREVO_SENDER },
         to: [{ email: toEmail }],
         subject,
-        text,
+        textContent: text,
+        ...(replyTo ? { replyTo: { email: replyTo } } : {}),
       }),
     });
     return resp.ok;

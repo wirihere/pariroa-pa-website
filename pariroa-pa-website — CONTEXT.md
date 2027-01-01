@@ -19,7 +19,14 @@ status: deployed
 - Domain verified (TXT record at Cloudflare, keep it) and added to Search Console as `sc-domain:pariroapa.nz`; sitemap submitted. Owner is the service account in automation-template .env (`GOOGLE_APPLICATION_CREDENTIALS`) plus Wiri's own Google login (added 1 Jan 2027). `gsc-push.py` looks for keys in old paths: pass the DNS token as CLOUDFLARE_API_TOKEN.
 - Trap: a leftover local `wrangler pages dev` locks the temp publish folder and stops deploy.ps1. Close it first.
 - Trap: local `wrangler pages dev` 4.59.2 ignores the R2 bindings in wrangler.toml, so /api/gallery returns 500 unless you add `--r2 PHOTOS --r2 SIGNUPS`.
-- **OPEN: the contact and booking forms post to `#` — messages go nowhere.**
+
+## Contact + booking forms (built 1 Jan 2027, NOT YET DEPLOYED)
+
+- Both forms post to `functions/api/message.js`, which emails Wiri through Brevo (`sendMail` in lib.js). Replies go to the sender when they gave an email address. Nothing is stored. Limit: 10 messages a day per connection.
+- **Before deploying**, set three secrets on the Pages project: `BREVO_API_KEY`, `BREVO_SENDER` and `CONTACT_TO` (both Wiri's Gmail, a verified Brevo sender). Without them the forms tell people to phone.
+- To change who gets the messages: change `CONTACT_TO` and redeploy.
+- Tested locally 1 Jan 2027: both forms delivered real emails; bad input, spam trap, daily limit and email-service failure all behave.
+- Gmail senders go out as `@...brevosend.com`. Adding pariroapa.nz to Brevo would let them come from the marae's own address.
 
 ## What's here
 

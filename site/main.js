@@ -122,4 +122,21 @@
       .then(function () { subResult.textContent = 'Thank you — your email has been saved.'; subForm.querySelector('button[type="submit"]').disabled = true; })
       .catch(function () { subResult.textContent = 'We could not save your email. Please try again later.'; });
   });
+
+  // Contact and booking forms: send in the background and say plainly whether it worked.
+  document.querySelectorAll('.js-message-form').forEach(function (form) {
+    var result = form.querySelector('.subscribe-result');
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      btn.disabled = true;
+      result.textContent = 'Sending…';
+      fetch('/api/message', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error('send'); form.reset(); result.textContent = 'Ngā mihi — your message has been sent. A trustee will be in touch.'; })
+        .catch(function () { result.textContent = 'Sorry, your message was not sent. Please phone the marae on 06 273 8807.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  });
 })();

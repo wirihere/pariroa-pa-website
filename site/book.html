@@ -93,7 +93,7 @@
       <div class="container">
         <div class="form-wrap">
           <h2>Enquiry form</h2>
-          <form action="#" method="post">
+          <form class="js-message-form" action="/api/message" method="post"><input type="hidden" name="form" value="booking"><input class="subscribe-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label for="kaupapa">What is the kaupapa?</label>
             <select id="kaupapa" name="kaupapa" required><option value="">Choose one…</option><option>Hui / meeting</option><option>Noho / overnight stay</option><option>Kura / school visit</option><option>Wānanga / training</option><option>Church service</option><option>Community gathering</option><option>Something else</option></select>
             <label for="dates">Preferred dates</label>
@@ -107,9 +107,8 @@
             <label for="extra">Anything else?</label>
             <textarea id="extra" name="extra" rows="4" placeholder="Access needs, catering, questions…"></textarea>
             <p style="margin:0.25rem 0 1rem;">Prefer to talk it through? Phone the marae on <a href="tel:062738807">06 273 8807</a> — every booking starts with a conversation.</p>
-            <button type="submit">Send enquiry</button>
+            <button type="submit">Send enquiry</button><p class="subscribe-result" role="status" aria-live="polite"></p>
           </form>
-          <!-- DEV: form still posts to "#" — wire to a form service or mailto before launch, or replace with a phone CTA. The phone line above keeps nobody stranded meanwhile. -->
         </div>
       </div>
     </section>

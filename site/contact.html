@@ -70,17 +70,16 @@
           <div>
             <div class="form-wrap" style="max-width:100%;">
               <h2>Send a message</h2>
-              <form action="#" method="post">
+              <form class="js-message-form" action="/api/message" method="post"><input type="hidden" name="form" value="contact"><input class="subscribe-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <label for="name">Your name</label>
                 <input id="name" name="name" type="text" autocomplete="name" required>
                 <label for="contact">Email or phone</label>
                 <input id="contact" name="contact" type="text" autocomplete="email" required>
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="6" required></textarea>
-                <button type="submit">Send</button>
+                <button type="submit">Send</button><p class="subscribe-result" role="status" aria-live="polite"></p>
                 <p style="margin:0.5rem 0 0;font-size:.9rem;color:var(--text-mid);">If your message is urgent, phone the marae on <a href="tel:062738807">06 273 8807</a> — messages reach a trustee, but the phone reaches a person.</p>
               </form>
-              <!-- DEV: form still posts to "#" — wire to a form service or mailto before launch, or replace with a phone CTA. -->
             </div>
           </div>
         </div>
